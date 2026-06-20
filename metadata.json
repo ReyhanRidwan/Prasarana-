@@ -1,0 +1,6 @@
+{
+  "name": "Prasarana Pembangunan Masyarakat",
+  "description": "Website profesional Jasa Konstruksi, Renovasi, dan Mekanikal Listrik terpercaya dengan garansi dan harga transparan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
