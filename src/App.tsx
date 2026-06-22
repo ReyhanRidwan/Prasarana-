@@ -47,24 +47,40 @@ export default function App() {
   const [activeCategory, setActiveCategory] = useState<"konstruksi" | "mekanikal">("konstruksi");
   const [surveyModalOpen, setSurveyModalOpen] = useState(false);
   
-  // Custom modal form states
+  // Custom modal form states with Automated Screening System
   const [formNama, setFormNama] = useState("");
   const [formWhatsApp, setFormWhatsApp] = useState("");
   const [formLokasi, setFormLokasi] = useState("");
   const [formKategori, setFormKategori] = useState("Renovasi Rumah");
+  const [formAnggaran, setFormAnggaran] = useState("");
+  const [formLegalitas, setFormLegalitas] = useState("Sertifikat Hak Milik (SHM)");
   const [formPesan, setFormPesan] = useState("");
 
   const handleModalSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const phoneNum = "6289652450663";
-    const formattedText = `Halo Prasarana Pembangunan Masyarakat, saya ingin menjadwalkan *Survey Lokasi*:
-- *Nama:* ${formNama}
-- *WA/HP:* ${formWhatsApp}
-- *Lokasi:* ${formLokasi}
-- *Kategori Pekerjaan:* ${formKategori}
-- *Catatan/Deskripsi:* ${formPesan || "-"}
+    
+    if (!formAnggaran || !formLokasi || !formLegalitas) {
+      alert("Mohon lengkapi seluruh data screening (Anggaran, Lokasi, dan Legalitas Tanah) terlebih dahulu!");
+      return;
+    }
 
-Mohon konfirmasi jadwal surveyor untuk berkunjung. Terima kasih!`;
+    const phoneNum = "6289652450663";
+    const formattedText = `Halo Prasarana Pembangunan Masyarakat, saya ingin membuat janji temu & mengajukan *Survey Lokasi* (Lolos Screening Otomatis):
+
+📌 *DATA KLIEN & PROYEK:*
+- *Nama Klien:* ${formNama}
+- *No. WhatsApp:* ${formWhatsApp}
+- *Kategori Pekerjaan:* ${formKategori}
+
+📋 *DATA KUALIFIKASI / SCREENING WAJIB:*
+- *Alokasi Anggaran:* ${formAnggaran}
+- *Lokasi Detail Proyek:* ${formLokasi}
+- *Sertifikat / Legalitas Tanah:* ${formLegalitas}
+
+💡 *Pesan / Catatan Lapangan:*
+${formPesan || "-"}
+
+Saya setuju dengan ketentuan screening ini dan siap dikonfirmasi jadwal survey lapangan. Terima kasih!`;
     
     window.open(`https://wa.me/${phoneNum}?text=${encodeURIComponent(formattedText)}`, "_blank");
     setSurveyModalOpen(false);
@@ -953,107 +969,196 @@ Mohon konfirmasi jadwal surveyor untuk berkunjung. Terima kasih!`;
               initial={{ scale: 0.95, y: 15, opacity: 0 }}
               animate={{ scale: 1, y: 0, opacity: 1 }}
               exit={{ scale: 0.95, y: 15, opacity: 0 }}
-              className="relative bg-white w-full max-w-lg rounded-2xl overflow-hidden shadow-2xl border border-slate-100 relative z-10"
+              className="relative bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-100 z-50 flex flex-col max-h-[90vh]"
             >
               <button
                 onClick={() => setSurveyModalOpen(false)}
-                className="absolute top-4 right-4 p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
+                className="absolute top-4 right-4 p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer z-50"
               >
                 <X className="w-5 h-5" />
               </button>
 
-              <form onSubmit={handleModalSubmit} className="p-6 sm:p-8 space-y-5">
-                <div className="space-y-1">
-                  <div className="inline-flex gap-1 items-center font-bold text-orange-600 bg-orange-50 px-2.5 py-0.5 rounded text-[10px] uppercase">
-                    <Ruler className="w-3.5 h-3.5" /> FORMULIR SURVEY LOKASI GRATIS
-                  </div>
-                  <h3 className="text-xl font-display font-black text-slate-900 pt-1">
-                    Atur Pertemuan Surveyor
-                  </h3>
-                  <p className="text-slate-500 text-xs leading-normal">
-                    Lengkapi data lokasi di bawah ini. Tim penilai estimator fisik kami akan menghubungi Anda untuk konfirmasi jadwal kunjungan.
-                  </p>
-                </div>
-
-                <div className="space-y-4">
-                  <div>
-                    <label className="block text-[11px] font-bold uppercase text-slate-700 mb-1.5">Nama Lengkap Klien:</label>
-                    <input
-                      required
-                      type="text"
-                      placeholder="Contoh: Budi Santoso"
-                      value={formNama}
-                      onChange={(e) => setFormNama(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-250 py-2.5 px-3 rounded-lg text-slate-800 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-[11px] font-bold uppercase text-slate-700 mb-1.5">Nomor WhatsApp / HP:</label>
-                      <input
-                        required
-                        type="tel"
-                        placeholder="Contoh: 0812XXXXXXXX"
-                        value={formWhatsApp}
-                        onChange={(e) => setFormWhatsApp(e.target.value)}
-                        className="w-full bg-slate-50 border border-slate-250 py-2.5 px-3 rounded-lg text-slate-800 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
-                      />
+              <form onSubmit={handleModalSubmit} className="flex flex-col max-h-[90vh] overflow-hidden">
+                {/* Scrollable Container for Fields */}
+                <div className="p-6 sm:p-8 space-y-5 overflow-y-auto flex-1 max-h-[calc(90vh-80px)]">
+                  <div className="space-y-1">
+                    <div className="inline-flex gap-1.5 items-center font-bold text-orange-600 bg-orange-50 px-2.5 py-1 rounded text-[10px] uppercase border border-orange-100">
+                      <ShieldAlert className="w-3.5 h-3.5" /> SISTEM SCREENING OTOMATIS AKTIF
                     </div>
+                    <h3 className="text-xl font-display font-black text-slate-900 pt-1">
+                      Kualifikasi Janji Temu & Survey
+                    </h3>
+                    <p className="text-slate-500 text-xs leading-normal">
+                      Sebelum membuat janji temu atau menjadwalkan kunjungan surveyor via WhatsApp, Anda <span className="font-bold text-red-600">diwajibkan</span> lolos screening kelayakan data proyek di bawah ini:
+                    </p>
+                  </div>
+
+                  <div className="space-y-4">
+                    {/* Row 1: Nama */}
                     <div>
-                      <label className="block text-[11px] font-bold uppercase text-slate-700 mb-1.5">Lokasi Kota / Alamat:</label>
+                      <label className="block text-[11px] font-bold uppercase text-slate-705 mb-1.5 flex items-center justify-between">
+                        <span>Nama Lengkap Klien <span className="text-red-500">*</span></span>
+                        <span className="text-[9px] text-slate-400 capitalize font-normal">Sesuai KTP / Identitas</span>
+                      </label>
                       <input
                         required
                         type="text"
-                        placeholder="Contoh: Depok / Jakarta Selatan"
+                        placeholder="Contoh: Budi Santoso"
+                        value={formNama}
+                        onChange={(e) => setFormNama(e.target.value)}
+                        className="w-full bg-slate-50 border border-slate-250 py-2.5 px-3 rounded-lg text-slate-800 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
+                      />
+                    </div>
+
+                    {/* Row 2: WhatsApp & Kategori */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-[11px] font-bold uppercase text-slate-705 mb-1.5 flex items-center gap-1">
+                          <span>WhatsApp / HP <span className="text-red-500">*</span></span>
+                        </label>
+                        <input
+                          required
+                          type="tel"
+                          placeholder="Contoh: 081234567890"
+                          value={formWhatsApp}
+                          onChange={(e) => setFormWhatsApp(e.target.value)}
+                          className="w-full bg-slate-50 border border-slate-250 py-2.5 px-3 rounded-lg text-slate-800 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-bold uppercase text-slate-705 mb-1.5">
+                          Kategori Pekerjaan <span className="text-red-500">*</span>
+                        </label>
+                        <select
+                          value={formKategori}
+                          onChange={(e) => setFormKategori(e.target.value)}
+                          className="w-full bg-slate-50 border border-slate-250 py-2.5 px-3 rounded-lg text-slate-800 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 cursor-pointer"
+                        >
+                          <option>Renovasi Rumah</option>
+                          <option>Bangun Rumah Modern Dari Nol</option>
+                          <option>Pasang Atap / Baja Ringan</option>
+                          <option>Pemasangan Plafon Gypsum/PVC</option>
+                          <option>Instalasi / Panel Listrik</option>
+                          <option>Pembuatan Kolam Renang</option>
+                          <option>Renovasi Ruko / Fasad</option>
+                          <option>Lainnya (Hubungi Langsung)</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    {/* SCREENING FIELD 1: ANGGARAN (Required) */}
+                    <div>
+                      <label className="block text-[11px] font-bold uppercase text-slate-705 mb-1.5 flex items-center justify-between">
+                        <span className="flex items-center gap-1 text-orange-600 font-black">
+                          <DollarSign className="w-3.5 h-3.5 text-orange-500" /> 1. ALOKASI ANGGARAN PROYEK (WAJIB) <span className="text-red-500">*</span>
+                        </span>
+                        <span className="text-[9px] text-orange-500 font-bold bg-orange-50 px-1.5 py-0.5 rounded uppercase">Tahap Kualifikasi</span>
+                      </label>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-2">
+                        {[
+                          "Di bawah Rp 50 Juta",
+                          "Rp 50 Juta - Rp 150 Juta",
+                          "Rp 150 Juta - Rp 500 Juta",
+                          "Di atas Rp 500 Juta"
+                        ].map((range) => (
+                          <button
+                            key={range}
+                            type="button"
+                            onClick={() => setFormAnggaran(range)}
+                            className={`py-2 px-3 rounded-lg border text-left text-[11px] font-semibold transition-all cursor-pointer ${
+                              formAnggaran === range
+                                ? "border-orange-500 bg-orange-500/10 text-orange-700 font-bold"
+                                : "border-slate-200 bg-white hover:bg-slate-50 text-slate-700"
+                            }`}
+                          >
+                            {range}
+                          </button>
+                        ))}
+                      </div>
+                      <input
+                        required
+                        type="text"
+                        placeholder="Atau ketik kustom, contoh: Rp 75 Juta (Siap survey)"
+                        value={formAnggaran}
+                        onChange={(e) => setFormAnggaran(e.target.value)}
+                        className="w-full bg-slate-50 border border-slate-250 py-2.5 px-3 rounded-lg text-slate-800 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
+                      />
+                    </div>
+
+                    {/* SCREENING FIELD 2: LOKASI DETAIL (Required) */}
+                    <div>
+                      <label className="block text-[11px] font-bold uppercase text-slate-705 mb-1.5 flex items-center justify-between">
+                        <span className="flex items-center gap-1 text-orange-600 font-black">
+                          <MapPin className="w-3.5 h-3.5 text-orange-500" /> 2. LOKASI DETAIL PROYEK (WAJIB) <span className="text-red-500">*</span>
+                        </span>
+                      </label>
+                      <input
+                        required
+                        type="text"
+                        placeholder="Masukkan nama perumahan, kelurahan, kota. Contoh: Jl. Margonda No.12, Depok"
                         value={formLokasi}
                         onChange={(e) => setFormLokasi(e.target.value)}
                         className="w-full bg-slate-50 border border-slate-250 py-2.5 px-3 rounded-lg text-slate-800 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
                       />
                     </div>
+
+                    {/* SCREENING FIELD 3: LEGALITAS TANAH (Required) */}
+                    <div>
+                      <label className="block text-[11px] font-bold uppercase text-slate-705 mb-1.5 flex items-center justify-between">
+                        <span className="flex items-center gap-1 text-orange-600 font-black">
+                          <FileText className="w-3.5 h-3.5 text-orange-500" /> 3. STATUS LEGALITAS TANAH (WAJIB) <span className="text-red-500">*</span>
+                        </span>
+                      </label>
+                      <select
+                        value={formLegalitas}
+                        onChange={(e) => setFormLegalitas(e.target.value)}
+                        className="w-full bg-slate-50 border border-slate-250 py-2.5 px-3 rounded-lg text-slate-800 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 cursor-pointer"
+                      >
+                        <option value="Sertifikat Hak Milik (SHM)">Sertifikat Hak Milik (SHM) - Kepemilikan Pribadi Sah</option>
+                        <option value="Sertifikat Hak Guna Bangunan (SHGB)">Sertifikat Hak Guna Bangunan (SHGB)</option>
+                        <option value="Akta Jual Beli (AJB)">Akta Jual Beli (AJB) - Sedang Proses Balik Nama</option>
+                        <option value="Girik / Letter C / Tanah Adat">Girik / Letter C / Tanah Adat Resmi</option>
+                        <option value="Sewa Menyewa (Izin Pemilik Lengkap)">Kontrak Sewa (Sudah Ada Izin Pihak Pemilik)</option>
+                        <option value="Lainnya / Sedang Pengurusan Hukum">Lainnya / Sedang Proses Pengurusan Hukum Sertifikasi</option>
+                      </select>
+                      <p className="text-[10px] text-slate-400 mt-1">
+                        * Prasarana Pembangunan hanya memproses lahan yang sah dan bebas dari sengketa sengkut demi kelancaran IMB/PBG.
+                      </p>
+                    </div>
+
+                    {/* Row 4: Catatan Lapangan */}
+                    <div>
+                      <label className="block text-[11px] font-bold uppercase text-slate-700 mb-1.5">Deskripsi Singkat / Keterangan Tambahan:</label>
+                      <textarea
+                        rows={2}
+                        placeholder="Contoh: Bongkar dinding pembatas lama, buat dak jemuran di atas, pemasangan granit lantai utama..."
+                        value={formPesan}
+                        onChange={(e) => setFormPesan(e.target.value)}
+                        className="w-full bg-slate-50 border border-slate-250 py-2.5 px-3 rounded-lg text-slate-800 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
+                      />
+                    </div>
                   </div>
 
-                  <div>
-                    <label className="block text-[11px] font-bold uppercase text-slate-700 mb-1.5">Kategori Rencana Pekerjaan:</label>
-                    <select
-                      value={formKategori}
-                      onChange={(e) => setFormKategori(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-250 py-2.5 px-3 rounded-lg text-slate-800 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
-                    >
-                      <option>Renovasi Rumah</option>
-                      <option>Bangun Rumah Modern Dari Nol</option>
-                      <option>Pasang Atap / Baja Ringan</option>
-                      <option>Pemasangan Plafon Gypsum/PVC</option>
-                      <option>Instalasi / Panel Listrik</option>
-                      <option>Pembuatan Kolam Renang</option>
-                      <option>Renovasi Ruko / Fasad</option>
-                      <option>Lainnya (Hubungi Langsung)</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block text-[11px] font-bold uppercase text-slate-700 mb-1.5">Deskripsi Singkat / Catatan Lapangan:</label>
-                    <textarea
-                      rows={2}
-                      placeholder="Contoh: Ingin memperluas dapur kotor, mengecor dak jemuran seluas 15 meter persegi..."
-                      value={formPesan}
-                      onChange={(e) => setFormPesan(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-250 py-2.5 px-3 rounded-lg text-slate-800 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
-                    />
+                  {/* Info Box */}
+                  <div className="bg-slate-50 rounded-xl p-3 border border-slate-200">
+                    <p className="text-[10.5px] text-center text-slate-500 font-medium leading-relaxed leading-snug">
+                      Dengan klik tombol di bawah, data di atas akan divalidasi oleh asisten robotik kami sebelum diteruskan langsung ke WhatsApp tim estimator untuk verifikasi lapangan.
+                    </p>
                   </div>
                 </div>
 
-                <div className="pt-3 flex gap-3">
+                {/* Fixed/Sticky Action Footer Buttons */}
+                <div className="pt-3 pb-4 px-6 sm:px-8 border-t border-slate-150 bg-slate-50 flex gap-3 mt-auto shrink-0">
                   <button
                     type="button"
                     onClick={() => setSurveyModalOpen(false)}
-                    className="w-1/3 border border-slate-200 hover:bg-slate-50 text-slate-600 font-bold py-3 px-4 rounded-xl text-xs transition-colors"
+                    className="w-1/3 border border-slate-200 bg-white hover:bg-slate-100 text-slate-600 font-bold py-3 px-4 rounded-xl text-xs transition-colors cursor-pointer"
                   >
                     Batal
                   </button>
                   <button
                     type="submit"
-                    className="w-2/3 bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white font-extrabold py-3 px-4 rounded-xl text-xs shadow-md transition-colors flex items-center justify-center gap-1.5"
+                    className="w-2/3 bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white font-extrabold py-3 px-4 rounded-xl text-xs shadow-md transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <MessageCircle className="w-4 h-4" /> Kirim Pengajuan via WA
                   </button>

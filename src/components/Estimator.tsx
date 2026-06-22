@@ -4,7 +4,7 @@
  */
 
 import { useState, useEffect } from "react";
-import { Calculator, Hammer, ShieldCheck, HelpCircle, ArrowRight } from "lucide-react";
+import { Calculator, Hammer, ShieldCheck, HelpCircle, ArrowRight, MapPin, FileText, ShieldAlert, MessageCircle, DollarSign } from "lucide-react";
 
 interface ProjectType {
   id: string;
@@ -30,6 +30,12 @@ export default function Estimator() {
   const [estMin, setEstMin] = useState<number>(0);
   const [estMax, setEstMax] = useState<number>(0);
   const [estDuration, setEstDuration] = useState<number>(0);
+
+  // Automated Screening Fields for Estimator
+  const [estNama, setEstNama] = useState("");
+  const [estWhatsApp, setEstWhatsApp] = useState("");
+  const [estLocation, setEstLocation] = useState("");
+  const [estLegality, setEstLegality] = useState("Sertifikat Hak Milik (SHM)");
 
   const selectedProj = projectOptions.find(p => p.id === projectId) || projectOptions[0];
 
@@ -62,15 +68,28 @@ export default function Estimator() {
   };
 
   const handleWhatsAppQuote = () => {
+    if (!estNama || !estWhatsApp || !estLocation || !estLegality) {
+      alert("⚠️ DATA BELUM LENGKAP!\nSistem screening kami mewajibkan Anda untuk mengisi Nama, No. WhatsApp, Lokasi Detail Proyek, dan Legalitas Kepemilikan Tanah sebelum membuat janji temu di WhatsApp.");
+      return;
+    }
+
     const phoneNumber = "6289652450663";
-    const textMessage = `Halo Prasarana Pembangunan Masyarakat, saya telah mencoba Kalkulator Estimasi RAB di website Anda:
-- *Jenis Proyek:* ${selectedProj.name}
-- *Kapasitas/Luas:* ${area} ${selectedProj.unit}
-- *Kualitas Material:* ${quality.toUpperCase()}
-- *Estimasi Kasar:* ${formatRupiah(estMin)} s/d ${formatRupiah(estMax)}
+    const textMessage = `Halo Prasarana Pembangunan Masyarakat, saya telah mencoba Kalkulator Estimasi & lolos Kualifikasi Screening:
+
+📌 *DATA ESTIMASI PROYEK & ANGGARAN:*
+- *Tipe Pekerjaan:* ${selectedProj.name}
+- *Kapasitas / Volume:* ${area} ${selectedProj.unit}
+- *Spesifikasi Bahan:* ${quality.toUpperCase()}
+- *Estimasi Kasar (Anggaran):* ${formatRupiah(estMin)} s/d ${formatRupiah(estMax)}
 - *Perkiraan Durasi:* ± ${estDuration} Hari Kerja
 
-Saya ingin meminta *Survey Lokasi Gratis* & pembuatan RAB riil yang bergaransi untuk proyek saya ini. Mohon panduannya!`;
+📋 *DATA KUALIFIKASI / SCREENING WAJIB KLIEN:*
+- *Nama Lengkap:* ${estNama}
+- *No. WhatsApp:* ${estWhatsApp}
+- *Lokasi Detail Proyek:* ${estLocation}
+- *Status Legalitas Tanah:* ${estLegality}
+
+Saya ingin meminta *Survey Lokasi Lapangan* berdasar data estimasi dan legalitas tanah yang sah di atas. Terima kasih!`;
 
     window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(textMessage)}`, "_blank");
   };
@@ -178,6 +197,86 @@ Saya ingin meminta *Survey Lokasi Gratis* & pembuatan RAB riil yang bergaransi u
                   <p className="text-[10px] text-slate-500 line-clamp-1">{item.desc}</p>
                 </button>
               ))}
+            </div>
+          </div>
+
+          {/* SCREENING FORM FOR ESTIMATOR SECTIONS */}
+          <div className="pt-6 border-t border-slate-200/80 space-y-4">
+            <div className="bg-orange-50/70 border border-orange-200/50 rounded-xl p-4 space-y-1">
+              <span className="inline-flex gap-1 items-center font-bold text-orange-600 bg-orange-100/60 px-2 py-0.5 rounded text-[9px] uppercase tracking-wider">
+                <ShieldAlert className="w-3 h-3" /> SISTEM SCREENING WAJIB
+              </span>
+              <h5 className="text-xs font-extrabold text-slate-800">Verifikasi Kelayakan Janji Temu</h5>
+              <p className="text-[10px] text-slate-500 leading-relaxed leading-snug">
+                Sesuai instruksi, Anda wajib menyertakan identitas, lokasi rincian, dan kejelasan hukum tanah agar survey & kalkulasi RAB ini dapat diproses via WA.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-[11px] font-bold text-slate-700 mb-1.5 uppercase">
+                  Nama Lengkap <span className="text-red-500">*</span>
+                </label>
+                <input
+                  required
+                  type="text"
+                  placeholder="Nama klien"
+                  value={estNama}
+                  onChange={(e) => setEstNama(e.target.value)}
+                  className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-[11px] font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 focus:bg-white"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-bold text-slate-700 mb-1.5 uppercase">
+                  No. WhatsApp <span className="text-red-500">*</span>
+                </label>
+                <input
+                  required
+                  type="tel"
+                  placeholder="Contoh: 081234567"
+                  value={estWhatsApp}
+                  onChange={(e) => setEstWhatsApp(e.target.value)}
+                  className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-[11px] font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 focus:bg-white"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold text-slate-700 mb-1.5 uppercase">
+                Lokasi Detail Proyek <span className="text-red-500">*</span>
+              </label>
+              <div className="relative">
+                <MapPin className="absolute left-3 top-2.5 w-3.5 h-3.5 text-slate-400" />
+                <input
+                  required
+                  type="text"
+                  placeholder="Contoh: Perum Grand Sentul Blok B No. 4, Bogor"
+                  value={estLocation}
+                  onChange={(e) => setEstLocation(e.target.value)}
+                  className="w-full bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-3 py-2 text-[11px] font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 focus:bg-white"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold text-slate-700 mb-1.5 uppercase">
+                Status Legalitas Kepemilikan Lahan <span className="text-red-500">*</span>
+              </label>
+              <div className="relative">
+                <FileText className="absolute left-3 top-2.5 w-3.5 h-3.5 text-slate-400" />
+                <select
+                  value={estLegality}
+                  onChange={(e) => setEstLegality(e.target.value)}
+                  className="w-full bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-3 py-2 text-[11px] font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 focus:bg-white cursor-pointer"
+                >
+                  <option value="Sertifikat Hak Milik (SHM)">Sertifikat Hak Milik (SHM) - Sah</option>
+                  <option value="Sertifikat Hak Guna Bangunan (SHGB)">Sertifikat Hak Guna Bangunan (SHGB)</option>
+                  <option value="Akta Jual Beli (AJB)">Akta Jual Beli (AJB)</option>
+                  <option value="Girik / Letter C / Adat">Girik / Letter C / Adat</option>
+                  <option value="Sewa Menyewa (Izin Pemilik Ada)">Kontrak Sewa (Izin Pemilik Ada)</option>
+                  <option value="Sedang Pengurusan Notaris">Sedang Pengurusan Notaris / Hukum</option>
+                </select>
+              </div>
             </div>
           </div>
         </div>
