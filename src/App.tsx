@@ -10,6 +10,7 @@ import {
 } from "./types";
 import Estimator from "./components/Estimator";
 import Portfolio from "./components/Portfolio";
+import ProjectGallery from "./components/ProjectGallery";
 import FAQ from "./components/FAQ";
 import { 
   HardHat, 
@@ -128,8 +129,13 @@ Mohon konfirmasi jadwal surveyor untuk berkunjung. Terima kasih!`;
           <div className="flex items-center justify-between h-20">
             {/* Logo Group */}
             <a href="#" className="flex items-center gap-3 group">
-              <div className="bg-orange-500 p-2.5 rounded-xl text-slate-950 transition-colors group-hover:bg-orange-600">
-                <HardHat className="w-6 h-6" />
+              <div className="bg-slate-900 border border-slate-800 p-1 rounded-xl transition-all overflow-hidden flex items-center justify-center w-12 h-12 shrink-0">
+                <img 
+                  src="https://res.cloudinary.com/di6ziqvtp/image/upload/q_auto/f_auto/v1782108009/prasarana_pembangunan_d32sta.webp" 
+                  alt="Logo Prasarana Pembangunan" 
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-contain transform group-hover:scale-105 transition-transform"
+                />
               </div>
               <div className="flex flex-col">
                 <span className="font-display font-black tracking-tight leading-none text-base sm:text-lg">
@@ -486,7 +492,7 @@ Mohon konfirmasi jadwal surveyor untuk berkunjung. Terima kasih!`;
             <div className="lg:col-span-5 space-y-4">
               <div className="rounded-2xl overflow-hidden border border-slate-800 aspect-[4/3] bg-slate-950">
                 <img
-                  src={coreLayanan.id === "konstruksi" ? "/assets/images/jasa-baja-ringan.webp" : "/assets/images/mekanikal-listrik.webp"}
+                  src={coreLayanan.image}
                   alt={coreLayanan.title}
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover transition-transform duration-700 hover:scale-102"
@@ -550,6 +556,11 @@ Mohon konfirmasi jadwal surveyor untuk berkunjung. Terima kasih!`;
       {/* EXPANDED INTERACTIVE PORTFOLIO COMPONENT */}
       {/* ---------------------------------------------------- */}
       <Portfolio />
+
+      {/* ---------------------------------------------------- */}
+      {/* PROJECT GALLERY SHOWCASE ACCORDING TO USER IMAGES */}
+      {/* ---------------------------------------------------- */}
+      <ProjectGallery />
 
       {/* ---------------------------------------------------- */}
       {/* KEUNGGULAN UTAMA SECTION */}
@@ -835,9 +846,14 @@ Mohon konfirmasi jadwal surveyor untuk berkunjung. Terima kasih!`;
           
           {/* Logo Brand Statement Col */}
           <div className="lg:col-span-4 space-y-4">
-            <a href="#" className="flex items-center gap-2">
-              <div className="bg-orange-500 p-2 rounded-xl text-slate-950">
-                <HardHat className="w-5 h-5" />
+            <a href="#" className="flex items-center gap-3 group">
+              <div className="bg-slate-900 border border-slate-800 p-1 rounded-xl w-10 h-10 overflow-hidden flex items-center justify-center shrink-0">
+                <img 
+                  src="https://res.cloudinary.com/di6ziqvtp/image/upload/q_auto/f_auto/v1782108009/prasarana_pembangunan_d32sta.webp" 
+                  alt="Logo Prasarana Pembangunan" 
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-contain transform group-hover:scale-105 transition-transform"
+                />
               </div>
               <div className="flex flex-col text-white">
                 <span className="font-display font-black tracking-tight leading-none text-sm">

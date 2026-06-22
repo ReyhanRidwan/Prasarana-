@@ -61,7 +61,7 @@ export const serviceCategories: ServiceCategory[] = [
     title: "Konstruksi & Renovasi",
     subtitle: "Solusi Bangun Dari Nol & Perbaikan Sempurna",
     description: "Layanan konstruksi sipil terlengkap didukung material premium, pengawasan ahli, serta jaminan struktur kokoh jangka panjang.",
-    image: "/assets/images/jasa-renovasi.webp",
+    image: "https://res.cloudinary.com/di6ziqvtp/image/upload/q_auto/f_auto/v1782108075/5efa53e6-c1e6-44fe-b441-3ee6d7555cd8.png",
     services: [
       { name: "Bongkar bangunan", description: "Bongkar gedung tua / rumah lama secara aman, bersih, dan cepat menggunakan teknik terencana." },
       { name: "Pasang baja ringan", description: "Konstruksi rangka atap baja ringan berskala SNI dengan perhitungan bebas lendut/roboh." },
@@ -142,12 +142,12 @@ export const portfolioItems: PortfolioItem[] = [
   },
   {
     id: 6,
-    title: "Pondasi Cakar Ayam & Struktur Beton Rumah Kost",
+    title: "Pondasi Cakar Ayam & Konstruksi Beton Sipil Rumah Kost",
     category: "konstruksi",
     location: "Margonda, Depok",
-    description: "Pengecoran pondasi Footplate (cakar ayam) kedalaman 1.8 meter untuk rencana bangunan kost 3 tingkat berkapasitas 24 kamar.",
-    image: "/assets/images/hero-konstruksi.webp",
-    tags: ["Struktur Kokoh", "Beton K250", "Infrastruktur Kost"]
+    description: "Pengecoran pondasi Footplate (cakar ayam) dan perakitan besi struktural kokoh kedalaman 1.8 meter untuk rencana bangunan kost 3 tingkat.",
+    image: "https://res.cloudinary.com/di6ziqvtp/image/upload/q_auto/f_auto/v1782108102/198e5dd9-dd66-4e86-9ee2-da51d193c321.png",
+    tags: ["Sipil & Pondasi", "Struktur Kokoh", "Beton K250"]
   },
   {
     id: 7,
